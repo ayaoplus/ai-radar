@@ -1,0 +1,40 @@
+{
+  "$schema": "./config.schema.json",
+  "library": {
+    "path": "/ABSOLUTE/PATH/TO/YOUR/ai-radar-library",
+    "timezone": "Asia/Shanghai"
+  },
+  "sources": {
+    "x_list": {
+      "url": "https://x.com/i/lists/REPLACE_WITH_YOUR_LIST_ID",
+      "name": "Your AI KOL List",
+      "fetch_limit_per_run": 80
+    }
+  },
+  "collection": {
+    "schedule_hint": "每 90 分钟一次，覆盖 08:00-23:00",
+    "dedupe_by": "tweet_id",
+    "max_raw_age_days": 60
+  },
+  "reports": {
+    "morning": {
+      "trigger_time": "08:00",
+      "window_hours": 14,
+      "template": "report-morning.md"
+    },
+    "noon": {
+      "trigger_time": "13:00",
+      "window_hours": 5,
+      "template": "report-noon.md"
+    },
+    "evening": {
+      "trigger_time": "20:00",
+      "window_hours": 24,
+      "template": "report-evening.md",
+      "update_summaries": true
+    }
+  },
+  "anyreach": {
+    "skill_dir": "/ABSOLUTE/PATH/TO/anyreach"
+  }
+}
